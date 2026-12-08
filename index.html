@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Daré Bioscience, Inc. (Nasdaq: DARE) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Daré Bioscience (Nasdaq: DARE) investor relations page. Not affiliated with Daré Bioscience, Inc.; the official IR site is https://ir.darebioscience.com/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jomolhari&amp;family=Manrope:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#ff6750,#34090e,#47704c" --strategy full-palette  (full-palette)
+     accent   #ff6750 oklch(0.702 0.190 31)
+     accent-2 #47704c oklch(0.504 0.073 147.4)
+     deep     #34090e oklch(0.221 0.068 18.3)
+     measured: white on --accent-ink 7.81:1, --accent-ink on --paper 7.57:1, --text-mid on --tint 5.70:1 */
+  --H: 31; --Hn: 18.3;
+  --accent:        oklch(0.702 0.190 31); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.702 0.190 31 / 0.14);
+  --accent-lt:     oklch(0.86 0.076 31); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.179 31); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.155 31); /* hover */
+  --accent-2:      oklch(0.78 0.132 147.4); /* derived L0.78 */
+  --accent-2-lt:   oklch(0.86 0.105 147.4);
+  --accent-2-ink:  oklch(0.46 0.073 147.4);
+  --ink:           oklch(0.26 0.026 18.3); /* headings */
+  --deep:          oklch(0.221 0.068 18.3); /* permanently dark band; real */
+  --paper:         oklch(0.99 0.004 18.3);
+  --card:          oklch(0.996 0.001 18.3);
+  --tint:          oklch(0.965 0.017 31); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 31); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.026 18.3);
+  --text-mid:      oklch(0.49 0.026 18.3);
+  --line:          oklch(0.30 0.010 18.3 / 0.13);
+  --line-d:        oklch(0.98 0.009 31 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.155 31 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 31 / 0.05);
+  --serif:         'Jomolhari', system-ui, sans-serif;
+  --sans:          'Manrope', system-ui, sans-serif;
+  --mono:          'DM Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* additional REAL site roles (full-palette):
+     forest #47704c  site backdrop behind the CEO portrait and the brand animation (pixel sample)
+     lilac  #dadff9  --e-global-color-7cc4527, the backdrop of every leadership portrait */
+  --deep-2:        oklch(0.17 0.050 18.3); /* gravest oxblood: footer */
+  --forest:        oklch(0.504 0.073 147.4); /* real #47704c */
+  --forest-2:      oklch(0.40 0.062 147.4);
+  --lilac:         oklch(0.908 0.036 277); /* real #dadff9 */
+  --lilac-2:       oklch(0.955 0.018 277);
+  --muted-d:       oklch(0.90 0.02 31); /* secondary text on oxblood */
+  --muted-g:       oklch(0.95 0.02 147.4); /* secondary text on forest */
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:481px){.nav-tick{display:none}}
+/* mc:layer */
+/* Visible layer: magazine-grid. Jomolhari display (Daré's deck and site serif), Manrope body (the site's
+   own face), DM Mono labels. The signature is the ring: Daré's logomark is a D drawn from overlapping
+   ellipses, so the hero product sits inside orbiting ellipses and the portfolio is a chain of six rings,
+   one per DARE to line, filled where the product is on sale. */
+
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(2.9rem,6.4vw,5.7rem);line-height:.98;color:var(--deep);margin:.18em 0 .34em;letter-spacing:-.02em}
+.h1-dare{color:var(--accent-ink)}
+h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.06;margin:.15em 0 .5em}
+h3{font-size:1.5rem;line-height:1.15;margin:.1em 0 .4em}
+.eyebrow{font-family:var(--mono);letter-spacing:.12em}
+.fn a{font-family:var(--mono)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(40px,5vw,72px) 0 clamp(40px,4.4vw,60px)}
+.hero-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);align-items:center}
+.hero-copy{grid-column:1 / span 7}
+.hero .lead{font-size:clamp(1.06rem,1.3vw,1.2rem);line-height:1.6;max-width:36em;color:var(--text)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-photo{grid-column:8 / span 5;position:relative;margin:0;aspect-ratio:1/1;justify-self:center;width:100%;max-width:470px}
+.hero-photo img{position:absolute;inset:7%;width:86%;height:86%;object-fit:cover;object-position:50% 46%;border-radius:50%;box-shadow:0 30px 60px -30px oklch(0.221 0.068 18.3 / .45)}
+.hero-rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-rings ellipse{fill:none;stroke:var(--accent);stroke-width:1.6;transform-origin:300px 300px;transform-box:view-box}
+.hero-rings .o2{stroke:var(--accent-ink);stroke-width:1.2;opacity:.55}
+.hero-rings .o3{opacity:.8}
+.motif-orbit.o2{animation:motif-orbit 48s linear infinite}
+.motif-orbit.o3{animation:motif-orbit 36s linear infinite reverse}
+@keyframes motif-orbit{to{transform:rotate(360deg)}}
+.hero-photo figcaption{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;font:500 .8rem/1.3 var(--mono);color:var(--text-mid);background:var(--lilac-2);padding:5px 12px;border-radius:999px}
+.proofs{grid-column:1 / -1;list-style:none;margin:clamp(36px,4vw,52px) 0 0;padding:22px 0 0;border-top:1px solid oklch(0.221 0.068 18.3 / .18);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.proofs li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.proofs b{font:400 clamp(2.2rem,3.4vw,3rem)/1 var(--serif);color:var(--accent-ink)}
+.proofs span{font-size:.97rem;line-height:1.45;color:var(--text)}
+
+/* ---------- products: magazine cells ---------- */
+.products{padding:clamp(56px,6vw,88px) 0}
+.mag{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);row-gap:22px}
+.mag-photo{grid-column:1 / span 6;grid-row:1 / span 3;margin:0;display:flex;flex-direction:column}
+.mag-photo img{flex:1;width:100%;min-height:420px;object-fit:cover;object-position:50% 40%;border-radius:18px}
+.mag-photo figcaption{font:500 .82rem/1.45 var(--mono);color:var(--text-mid);margin-top:12px}
+.mag-head{grid-column:7 / -1;align-self:end}
+.mag-head h2{margin-bottom:.1em}
+.mag-cell{grid-column:7 / -1;padding:20px 0 4px;border-top:2px solid var(--deep)}
+.cell-tag{font:500 .76rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 6px}
+.mag-cell p{margin:0 0 12px;line-height:1.6}
+.cell-fig{display:flex;gap:14px;align-items:baseline;padding-top:12px;border-top:1px solid var(--line)}
+.cell-fig b{font:400 clamp(3rem,4.6vw,4.2rem)/.9 var(--serif);color:var(--accent-ink);flex:none;letter-spacing:-.02em}
+.cell-note{font-size:.88rem;color:var(--text-mid)}
+
+/* ---------- stages: the ring chain (signature) ---------- */
+.stages{padding:clamp(56px,6vw,84px) 0 clamp(52px,5.6vw,76px)}
+.stages-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.stages-head h2{color:#fff;margin:0}
+.ring-chain{margin:0}
+.chain{display:block;width:100%;height:auto;overflow:visible}
+.chain .sold circle{fill:var(--accent);stroke:none;opacity:.94}
+.chain .dev circle{fill:oklch(0.98 0.009 31 / .04);stroke:var(--accent-lt);stroke-width:1.5}
+.chain .glints circle{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:46 557;transform-origin:center;transform-box:fill-box;transform:rotate(-90deg)}
+.motif-glint{animation:motif-glint 7s linear infinite;animation-delay:calc(var(--g) * -1.75s)}
+@keyframes motif-glint{to{stroke-dashoffset:-603}}
+.chain .verbs text{font:500 17px var(--mono);letter-spacing:.16em;text-anchor:middle;fill:#fff}
+.chain .verbs text:nth-child(-n+2){fill:var(--deep)}
+.chain-list{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.chain-list li{display:flex;flex-direction:column;gap:5px;text-align:center;padding:0 4px}
+.cl-line{font:500 .72rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-lt)}
+.chain-list b{font:400 1.12rem/1.2 var(--serif);color:#fff}
+.cl-stat{font-size:.9rem;line-height:1.4;color:var(--muted-d)}
+.chain-list .on .cl-stat{color:#fff;font-weight:600}
+.ring-chain figcaption{margin-top:26px;padding-top:16px;border-top:1px solid var(--line-d);font-size:.88rem;line-height:1.7;color:var(--muted-d)}
+.key{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.key-on{background:var(--accent)}
+.key-dev{border:1.5px solid var(--accent-lt);margin-left:14px}
+
+/* ---------- ovaprene: full-bleed split, forest field ---------- */
+.ovaprene{padding:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:520px}
+.ova-field{margin:0;background:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:48px 24px;position:relative;overflow:hidden}
+.ova-field::before,.ova-field::after{content:"";position:absolute;left:50%;top:calc(50% - 20px);border:1.4px solid oklch(0.95 0.02 147.4 / .38);border-radius:50%;transform:translate(-50%,-50%)}
+.ova-field::before{width:340px;height:340px}
+.ova-field::after{width:230px;height:340px}
+.ova-field img{position:relative;z-index:1;width:clamp(200px,22vw,264px);height:auto;border-radius:50%}
+.ova-field figcaption{position:relative;z-index:1;font:500 .82rem/1.4 var(--mono);color:#fff}
+.ova-copy{padding:clamp(48px,5.4vw,80px) clamp(24px,5vw,72px);max-width:640px;align-self:center}
+.ova-copy p{line-height:1.65}
+.next{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.next li{padding:14px 0 0;border-top:1px solid oklch(0.221 0.068 18.3 / .16);line-height:1.55}
+.next b{display:block;font:500 .78rem/1.3 var(--mono);letter-spacing:.12em;color:var(--accent-ink);margin-bottom:4px}
+
+/* ---------- funding ---------- */
+.funding{padding:clamp(56px,6vw,84px) 0}
+.fund-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);align-items:center}
+.fund-big{grid-column:1 / span 5}
+.fund-num{display:flex;flex-direction:column;gap:6px;margin:18px 0 0}
+.fund-num b{font:400 clamp(4.4rem,9vw,7.6rem)/.9 var(--serif);color:var(--accent-ink);letter-spacing:-.02em}
+.fund-num span{font-size:1.05rem;color:var(--text)}
+.fund-bars{grid-column:7 / -1;margin:0;background:var(--tint);border-radius:18px;padding:30px 30px 24px}
+.bars{display:grid;gap:22px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:6px;align-items:center}
+.b-who{font-weight:700;color:var(--ink)}
+.b-amt{font:400 1.6rem/1 var(--serif);color:var(--accent-ink);grid-row:1;grid-column:2}
+.bar i{grid-column:1 / -1;display:block;height:14px;border-radius:7px;background-color:var(--accent);width:calc(var(--v) / 60 * 100%);min-width:14px}
+.b-for{grid-column:1 / -1;font-size:.88rem;color:var(--text-mid)}
+.fund-bars figcaption{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem;line-height:1.55;color:var(--text-mid)}
+
+/* ---------- team ---------- */
+.team{padding:clamp(56px,6vw,84px) 0}
+.team-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);align-items:center}
+.team-quote{grid-column:1 / span 5;margin:0;padding:clamp(28px,3vw,40px);background:var(--deep);border-radius:20px;color:#fff;position:relative}
+.team-quote p:first-child{font:400 clamp(1.5rem,2.3vw,2rem)/1.25 var(--serif);margin:0 0 20px}
+.team-quote .q-by{font-size:.9rem;color:var(--muted-d)}
+.people{grid-column:7 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.people-h{grid-column:1 / -1;margin:0 0 6px}
+.person{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;background:oklch(1 0 0 / .66);border-radius:14px;padding:10px 14px 10px 10px}
+.person img{width:84px;height:100px;object-fit:cover;object-position:50% 18%;border-radius:10px}
+.person h3{font-size:1.12rem;margin:0 0 3px}
+.person p{margin:0;font-size:.88rem;color:var(--text-mid)}
+.people-src{grid-column:1 / -1;margin:2px 0 0;font-size:.82rem;color:var(--text-mid)}
+
+/* ---------- investors ---------- */
+.investors{padding:clamp(56px,6vw,84px) 0}
+.inv-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);align-items:start}
+.inv-lead{grid-column:1 / span 7}
+.inv-lead h2{color:#fff}
+.snap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 10px}
+.snap div{border-top:1px solid oklch(0.95 0.02 147.4 / .4);padding-top:12px}
+.snap dt{font:500 .74rem/1.35 var(--mono);letter-spacing:.06em;color:var(--muted-g)}
+.snap dd{margin:6px 0 0;font:400 1.7rem/1.1 var(--serif);color:#fff}
+.snap-note{font-size:.88rem;color:var(--muted-g);margin:0 0 24px}
+.inv-cta{display:flex;flex-wrap:wrap;gap:12px}
+.inv-side{grid-column:8 / -1;background:oklch(0.40 0.062 147.4 / .55);border-radius:18px;padding:26px 26px 20px}
+.news-h{color:#fff;margin:0 0 10px;font-size:1.3rem}
+.news{list-style:none;margin:0 0 16px;padding:0}
+.news li{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid oklch(0.95 0.02 147.4 / .25);color:#fff;line-height:1.45}
+.news time{font:500 .8rem/1.6 var(--mono);color:var(--muted-g)}
+.contact{margin:10px 0 0;color:var(--muted-g);font-size:.94rem}
+.contact a:not(.btn){color:#fff;text-decoration:underline;text-underline-offset:3px}
+.investors .eyebrow{color:var(--muted-g)}
+
+/* ---------- footer ---------- */
+.foot-brand{display:flex;align-items:center;gap:12px;margin:0;font:400 1.4rem/1 var(--serif);color:#fff}
+.foot-mark{border-radius:50%}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero-copy,.hero-photo{grid-column:1 / -1}
+  .hero-photo{max-width:380px;margin-top:30px}
+  .mag-photo,.mag-head,.mag-cell{grid-column:1 / -1;grid-row:auto}
+  .mag-photo img{min-height:0;height:auto;aspect-ratio:4/3;flex:none}
+  .fund-big,.fund-bars,.team-quote,.people,.inv-lead,.inv-side{grid-column:1 / -1}
+  .fund-bars,.people,.inv-side{margin-top:30px}
+  .split{grid-template-columns:minmax(0,1fr);min-height:0}
+  .ova-field{min-height:380px}
+  .chain-list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+}
+@media (max-width:640px){
+  .proofs{grid-template-columns:minmax(0,1fr);gap:16px}
+  .chain .verbs{display:none}
+  .chain-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .chain-list li{text-align:left;padding:0}
+  .people{grid-template-columns:minmax(0,1fr)}
+  .snap{grid-template-columns:minmax(0,1fr)}
+  .snap div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .snap dd{margin:0;font-size:1.4rem;flex:none}
+  .news li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cell-fig b{font-size:2rem}
+  .hero-photo figcaption{white-space:normal;text-align:center;width:max-content;max-width:92%}
+}
+
+/* ---------- buttons on dark stock, footnote separators, footer kit ---------- */
+.btn-light{background:#fff;color:var(--deep)} .btn-light:hover{background:var(--lilac)}
+sup.fn.sep::before{content:",";margin:0 .08em}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-bottom:28px;border-bottom:1px solid var(--line-d)}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}
+.footer-links a{color:var(--muted-d);font-size:.86rem;text-decoration:underline;text-decoration-color:oklch(0.86 0.076 31 / .5);text-underline-offset:4px}
+.sources-wrap{padding-top:26px}
+.sources-h{font:500 .72rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-lt);margin:0 0 10px}
+.sources{padding-left:22px;font-size:.78rem;line-height:1.6;color:oklch(0.82 0.02 31);display:grid;gap:4px;max-width:112ch}
+.sources a{color:oklch(0.94 0.012 31);text-decoration:underline;text-underline-offset:3px}
+/* mc:surface */
+/* Surface system, derived from the signature: the ring. Each band's ruling is a row or field of small
+   rings (a 36 x 36 module, the logomark's ellipse repeated), in the polarity its stock needs:
+   white stock   - coral-ink hairline trims 11px inside each edge, a row of printed rings along the head, wash last.
+   lilac / tint  - BLIND WHITE rings (white raises contrast on a tint), a white sheen at the head.
+   deep stocks   - oxblood portfolio band, forest investors band: NEGATIVE rings plus one bloom each.
+   No pattern sits behind the cells, the chart or the cards: they carry their own solid panels. */
+
+:root{
+  --ring-ink:oklch(0.46 0.179 31 / 0.13);
+  --ring-blind:oklch(1 0 0 / 0.62);
+  --ring-neg:oklch(0.98 0.009 31 / 0.07);
+}
+
+/* --- white stock (products, funding) --- */
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 50% 50%,transparent 0 11px,var(--ring-ink) 11px 12.2px,transparent 13px),
+    linear-gradient(var(--sheet-edge),var(--sheet-edge)),
+    linear-gradient(var(--sheet-edge),var(--sheet-edge)),
+    linear-gradient(to bottom,var(--tint) 0,oklch(0.99 0.004 18.3 / 0) 240px);
+  background-size:36px 36px,1px 100%,1px 100%,100% 100%;
+  background-position:center 6px,11px 0,calc(100% - 11px) 0,0 0;
+  background-repeat:repeat-x,no-repeat,no-repeat,no-repeat}
+
+/* --- coral tint stock (Ovaprene): blind white rings over the copy half --- */
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    linear-gradient(to bottom,oklch(1 0 0 / .5) 0,oklch(1 0 0 / 0) 200px),
+    radial-gradient(circle at 50% 50%,transparent 0 11px,var(--ring-blind) 11px 12.2px,transparent 13px);
+  background-size:100% 100%,36px 36px;
+  background-position:0 0,center 0}
+
+/* --- lilac stock (hero, team): Daré's portrait backdrop colour, blind rings, a coral bloom --- */
+.sec-tint.sec-lilac{
+  background-color:var(--lilac-2);
+  background-image:
+    radial-gradient(38% 52% at 80% 44%,oklch(0.86 0.076 31 / .42),transparent 70%),
+    linear-gradient(to bottom,var(--lilac) 0,oklch(0.955 0.018 277 / 0) 70%),
+    radial-gradient(circle at 50% 50%,transparent 0 11px,var(--ring-blind) 11px 12.2px,transparent 13px);
+  background-size:100% 100%,100% 100%,36px 36px;
+  background-position:0 0,0 0,center 0}
+.team.sec-lilac{
+  background-image:
+    radial-gradient(40% 60% at 18% 50%,oklch(0.86 0.076 31 / .3),transparent 72%),
+    linear-gradient(to top,var(--lilac) 0,oklch(0.955 0.018 277 / 0) 80%),
+    radial-gradient(circle at 50% 50%,transparent 0 11px,var(--ring-blind) 11px 12.2px,transparent 13px)}
+
+/* --- oxblood (portfolio): negative rings, a coral bloom under the chain --- */
+.stages.sec-dark{
+  background-color:var(--deep);
+  background-image:
+    radial-gradient(50% 60% at 30% 58%,oklch(0.34 0.11 24 / .5),transparent 72%),
+    radial-gradient(circle at 50% 50%,transparent 0 11px,var(--ring-neg) 11px 12.2px,transparent 13px);
+  background-size:100% 100%,36px 36px;
+  background-position:0 0,center 0}
+
+/* --- forest (investors): negative rings, a deeper bloom at the foot --- */
+.sec-dark.sec-forest{
+  background-color:var(--forest-2);
+  background-image:
+    radial-gradient(70% 70% at 100% 100%,oklch(0.33 0.05 147.4 / .7),transparent 70%),
+    radial-gradient(circle at 50% 50%,transparent 0 11px,oklch(0.95 0.02 147.4 / .07) 11px 12.2px,transparent 13px);
+  background-size:100% 100%,36px 36px;
+  background-position:0 0,center 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Daré Bioscience, Inc. Official investor relations: <a href="https://ir.darebioscience.com/" target="_blank" rel="noopener">ir.darebioscience.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#main"><span class="nav-logo"><img src="img/logo.png" alt="Daré Bioscience" width="156" height="17"></span><span class="nav-tick">Nasdaq: DARE</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#stages">Portfolio</a></li>
+        <li><a href="#ovaprene">Ovaprene</a></li>
+        <li><a href="#funding">Funding</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001401914&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://www.sec.gov/Archives/edgar/data/1401914/000149315226045275/ex99-1.htm" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="top" class="hero sec-tint sec-lilac">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow reveal">Nasdaq: DARE &middot; Women's health</p>
+      <h1 class="reveal" style="--d:.06s"><span class="h1-dare">Dare</span> to push women's health forward</h1>
+      <p class="lead reveal" style="--d:.12s">Daré Bioscience is a purpose-driven health biotech company solely focused on closing the gap in women's health between promising science and real-world solutions. In 2026 it began selling its own products, with a late-stage pipeline behind them.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+      <div class="hero-cta reveal" style="--d:.18s">
+        <a class="btn btn-primary" href="https://www.sec.gov/Archives/edgar/data/1401914/000149315226045275/ex99-1.htm" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="https://www.sec.gov/Archives/edgar/data/1401914/000149315226052334/ex99-1.htm" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      </div>
+    </div>
+    <figure class="hero-photo" id="hero-motif">
+      <img src="img/flora-sync-lf5.jpg" width="1200" height="1200" alt="A box of DARE to RESTORE Flora Sync LF5 probiotic vaginal capsules, with capsules beside it">
+      <svg class="hero-rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+        <ellipse class="motif-orbit o1" cx="300" cy="300" rx="292" ry="292"/>
+        <ellipse class="motif-orbit o2" cx="300" cy="300" rx="226" ry="292"/>
+        <ellipse class="motif-orbit o3" cx="300" cy="300" rx="150" ry="292"/>
+      </svg>
+      <figcaption>DARE to RESTORE Flora Sync LF5, on sale since July 2026</figcaption>
+    </figure>
+    <ul class="proofs reveal" style="--d:.24s">
+      <li><b>2</b><span>products brought to market in 2026: Flora Sync LF5 and DARE to PLAY Sildenafil Cream<sup class="fn"><a href="#fn-1">1</a></sup><sup class="fn sep"><a href="#fn-3" id="fr-3">3</a></sup></span></li>
+      <li><b>&gt;$75M</b><span>in non-dilutive grant awards from the Gates Foundation, ARPA-H and NIH<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></span></li>
+      <li><b>2027</b><span>expected topline data from the Ovaprene Phase 3 and DARE-HPV Phase 2 studies<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="products" class="sec-white products">
+  <div class="wrap mag">
+    <figure class="mag-photo reveal">
+      <img src="img/dare-health-hub.jpg" width="1172" height="1272" alt="A woman holding a phone that shows the DARE Health Hub welcome screen" loading="lazy">
+      <figcaption>The DARE Health Hub, powered by Medvantx: Daré's nationwide pharmacy and telehealth service</figcaption>
+    </figure>
+    <div class="mag-head reveal">
+      <p class="eyebrow">Now selling</p>
+      <h2>Two products, now on the market</h2>
+    </div>
+    <article class="mag-cell reveal" style="--d:.06s">
+      <p class="cell-tag">DARE to RESTORE</p>
+      <h3>Flora Sync LF5</h3>
+      <p>A non-hormonal probiotic vaginal capsule, available without a prescription. Launched in June 2026 with first sales in July, it has drawn orders from 27 states and its first provider office reorder.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <p class="cell-fig"><b>96%</b><span>of women reached vaginal microbiome balance within 3 days in a randomized trial of 100 women.<sup class="fn"><a href="#fn-2">2</a></sup></span></p>
+    </article>
+    <article class="mag-cell reveal" style="--d:.12s">
+      <p class="cell-tag">DARE to PLAY</p>
+      <h3>Sildenafil Cream</h3>
+      <p>A proprietary topical formulation of sildenafil. By mid-November 2026, 182 office-based prescribers had written prescriptions, and prescriptions had been written in 48 states and Washington, D.C. Pharmacy dispensing began in December 2026.<sup class="fn"><a href="#fn-1">1</a></sup><sup class="fn sep"><a href="#fn-3">3</a></sup></p>
+      <p class="cell-note">Made by a 503B outsourcing facility as a compounded drug, which the FDA does not approve, while Daré works toward an FDA 505(b)(2) application.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+    </article>
+  </div>
+</section>
+
+<section id="stages" class="sec-dark stages">
+  <div class="wrap">
+    <div class="stages-head reveal">
+      <p class="eyebrow">The portfolio</p>
+      <h2>Built for her at every stage of life</h2>
+    </div>
+    <figure class="ring-chain reveal" style="--d:.08s">
+      <svg class="chain" viewBox="-8 0 1096 212" role="img" aria-label="Six DARE to product lines drawn as overlapping rings. PLAY and RESTORE are filled, as products on sale. RECLAIM, PLAN, FIGHT and SUPPORT are open rings, as programs in development." data-viz>
+        <g class="sold">
+          <circle cx="90" cy="106" r="96"/>
+          <circle cx="270" cy="106" r="96"/>
+        </g>
+        <g class="dev">
+          <circle cx="450" cy="106" r="96"/>
+          <circle cx="630" cy="106" r="96"/>
+          <circle cx="810" cy="106" r="96"/>
+          <circle cx="990" cy="106" r="96"/>
+        </g>
+        <g class="glints">
+          <circle class="motif-glint" style="--g:0" cx="450" cy="106" r="96"/>
+          <circle class="motif-glint" style="--g:1" cx="630" cy="106" r="96"/>
+          <circle class="motif-glint" style="--g:2" cx="810" cy="106" r="96"/>
+          <circle class="motif-glint" style="--g:3" cx="990" cy="106" r="96"/>
+        </g>
+        <g class="verbs">
+          <text x="90" y="112">PLAY</text>
+          <text x="270" y="112">RESTORE</text>
+          <text x="450" y="112">RECLAIM</text>
+          <text x="630" y="112">PLAN</text>
+          <text x="810" y="112">FIGHT</text>
+          <text x="990" y="112">SUPPORT</text>
+        </g>
+      </svg>
+      <ol class="chain-list">
+        <li class="on"><span class="cl-line">DARE to PLAY</span><b>Sildenafil Cream</b><span class="cl-stat">Dispensing since Dec 2026</span></li>
+        <li class="on"><span class="cl-line">DARE to RESTORE</span><b>Flora Sync LF5</b><span class="cl-stat">On sale since Jul 2026</span></li>
+        <li><span class="cl-line">DARE to RECLAIM</span><b>Monthly estradiol and progesterone ring</b><span class="cl-stat">503B dispensing targeted 2027</span></li>
+        <li><span class="cl-line">DARE to PLAN</span><b>Ovaprene</b><span class="cl-stat">Phase 3, topline expected 2027</span></li>
+        <li><span class="cl-line">DARE to FIGHT</span><b>DARE-HPV</b><span class="cl-stat">Phase 2, topline expected 2027</span></li>
+        <li><span class="cl-line">DARE to SUPPORT</span><b>DARE-PTB1</b><span class="cl-stat">IND cleared; Phase 1 targeted 2027</span></li>
+      </ol>
+      <figcaption><span class="key key-on"></span>On sale <span class="key key-dev"></span>In development. Status and timing as reported by the company.<sup class="fn"><a href="#fn-1">1</a></sup><sup class="fn sep"><a href="#fn-3">3</a></sup><sup class="fn sep"><a href="#fn-4" id="fr-4">4</a></sup></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="ovaprene" class="sec-tint ovaprene">
+  <div class="split">
+    <figure class="ova-field">
+      <img src="img/ovaprene.png" width="264" height="264" alt="The Ovaprene ring: a silicone ring holding a knitted lilac polymer barrier" loading="lazy">
+      <figcaption>Ovaprene: a knitted barrier held in a silicone ring</figcaption>
+    </figure>
+    <div class="ova-copy">
+      <p class="eyebrow reveal">Late-stage pipeline</p>
+      <h2 class="reveal">A monthly contraceptive without hormones</h2>
+      <p class="reveal">Ovaprene is an investigational, hormone-free monthly intravaginal contraceptive. Its pivotal Phase 3 study has reported positive interim results, and the independent Data Safety Monitoring Board recommended it continue without modification. Topline data are expected in 2027, with grant support from the Gates Foundation.<sup class="fn"><a href="#fn-1">1</a></sup> There is no FDA-approved monthly, hormone-free contraceptive.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      <ul class="next reveal">
+        <li><b>DARE-HPV</b> Phase 2 study in about 100 women with persistent high-risk HPV infection, funded by ARPA-H and NIAID; topline expected in 2027.<sup class="fn"><a href="#fn-1">1</a></sup></li>
+        <li><b>DARE-PTB1</b> FDA cleared the IND for this progesterone ring for preventing preterm birth in December 2026; an NIH-funded Phase 1 study is targeted for 2027.<sup class="fn"><a href="#fn-4">4</a></sup></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="funding" class="sec-white funding">
+  <div class="wrap fund-grid">
+    <div class="fund-big reveal">
+      <p class="eyebrow">Non-dilutive capital</p>
+      <h2>Leading grant funders back the science</h2>
+      <p class="fund-num"><b>&gt;$75M</b><span>in grant awards to Daré since 2018<sup class="fn"><a href="#fn-2">2</a></sup></span></p>
+    </div>
+    <figure class="fund-bars reveal" style="--d:.08s">
+      <div class="bars" role="img" aria-label="Grant awards to Daré by funder: Gates Foundation more than 60 million dollars, ARPA-H 10 million dollars, NIH and NICHD more than 5 million dollars" data-viz>
+        <div class="bar" style="--v:60"><span class="b-who">Gates Foundation</span><i></i><span class="b-amt">$60M+</span><span class="b-for">Ovaprene, DARE-LARC1, DARE-NHC</span></div>
+        <div class="bar" style="--v:10"><span class="b-who">ARPA-H</span><i></i><span class="b-amt">$10M</span><span class="b-for">DARE-HPV, a fully funded Phase 2 study</span></div>
+        <div class="bar" style="--v:5"><span class="b-who">NIH / NICHD</span><i></i><span class="b-amt">$5M+</span><span class="b-for">DARE-PTB1, DARE-LARC1, DARE-HPV, DARE-PTB2</span></div>
+      </div>
+      <figcaption>Awarded to Daré by funder, as presented in the October 2026 corporate presentation.<sup class="fn"><a href="#fn-2">2</a></sup> XACIATO, the first FDA-approved product from Daré's portfolio, is licensed to Organon, which made it available nationwide in the U.S. in January 2024.<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="team" class="sec-tint sec-lilac team">
+  <div class="wrap team-grid">
+    <blockquote class="team-quote reveal">
+      <p>&ldquo;Science-backed treatments shouldn't get lost in bureaucracy while women continue to go without options they can trust.&rdquo;</p>
+      <p class="q-by">Sabrina Martucci Johnson, Founder, President and Chief Executive Officer<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p>
+    </blockquote>
+    <div class="people">
+      <h2 class="people-h reveal">The team behind the science</h2>
+      <article class="person reveal"><img src="img/sabrina-martucci-johnson.png" width="494" height="604" alt="Sabrina Martucci Johnson" loading="lazy"><div><h3>Sabrina Martucci Johnson</h3><p>Founder, President and CEO</p></div></article>
+      <article class="person reveal" style="--d:.05s"><img src="img/david-friend.png" width="494" height="604" alt="David Friend, PhD" loading="lazy"><div><h3>David Friend, PhD</h3><p>Chief Scientific Officer</p></div></article>
+      <article class="person reveal" style="--d:.1s"><img src="img/annie-thurman.png" width="494" height="604" alt="Annie Thurman, MD, FACOG" loading="lazy"><div><h3>Annie Thurman, MD, FACOG</h3><p>Medical Director</p></div></article>
+      <article class="person reveal" style="--d:.15s"><img src="img/mardee-haring-layton.png" width="494" height="604" alt="MarDee Haring-Layton" loading="lazy"><div><h3>MarDee Haring-Layton</h3><p>Chief Accounting Officer</p></div></article>
+      <p class="people-src reveal">Leadership as listed by the company<sup class="fn"><a href="#fn-6">6</a></sup><sup class="fn sep"><a href="#fn-2">2</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="investors" class="sec-dark sec-forest investors">
+  <div class="wrap inv-grid">
+    <div class="inv-lead reveal">
+      <p class="eyebrow">Investor information</p>
+      <h2>Follow Daré's progress</h2>
+      <dl class="snap">
+        <div><dt>Listing</dt><dd>Nasdaq: DARE</dd></div>
+        <div><dt>Cash and cash equivalents, Sep 30, 2026</dt><dd>$11.5M<sup class="fn"><a href="#fn-5">5</a></sup></dd></div>
+        <div><dt>Shares outstanding, Nov 13, 2026</dt><dd>19.67M<sup class="fn"><a href="#fn-5">5</a></sup></dd></div>
+      </dl>
+      <p class="snap-note">A majority of the cash represented grant funds received under grant agreements with a private foundation.<sup class="fn"><a href="#fn-5">5</a></sup></p>
+      <div class="inv-cta">
+        <a class="btn btn-light" href="https://www.sec.gov/Archives/edgar/data/1401914/000149315226045275/ex99-1.htm" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost-light" href="https://www.sec.gov/Archives/edgar/data/1401914/000149315226052334/ex99-1.htm" target="_blank" rel="noopener">Explore Quarterly Results</a>
+        <a class="btn btn-ghost-light" href="https://ir.darebioscience.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=dare-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">Visit the investor site</a>
+      </div>
+    </div>
+    <div class="inv-side reveal" style="--d:.08s">
+      <h3 class="news-h">Latest news</h3>
+      <ul class="news">
+        <li><time datetime="2026-12-07">Dec 7, 2026</time><span>Pharmacy dispensing of DARE to PLAY Sildenafil Cream begins<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+        <li><time datetime="2026-12-03">Dec 3, 2026</time><span>FDA clears the IND for DARE-PTB1<sup class="fn"><a href="#fn-4">4</a></sup></span></li>
+        <li><time datetime="2026-11-16">Nov 16, 2026</time><span>Third quarter 2026 financial results<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+        <li><time datetime="2026-10-01">Oct 1, 2026</time><span>Corporate presentation<sup class="fn"><a href="#fn-2">2</a></sup></span></li>
+      </ul>
+      <p class="contact">Investor Relations<br><a href="mailto:innovations@darebioscience.com">innovations@darebioscience.com</a></p>
+      <p class="contact"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001401914&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">All SEC filings on EDGAR <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <p class="foot-brand"><img class="foot-mark" src="img/logomark.png" width="40" height="40" alt=""><span>Daré Bioscience</span></p>
+  <p class="footer-links"><a href="https://ir.darebioscience.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=dare-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001401914&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://www.sec.gov/Archives/edgar/data/1401914/000140191426000055/0001401914-26-000055-index.htm" target="_blank" rel="noopener">Q3 2026 Form 10-Q</a><a href="https://darebioscience.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=dare-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">darebioscience.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/1401914/000149315226052334/0001493152-26-052334-index.htm" target="_blank" rel="noopener">Form 8-K filed Nov 16, 2026</a> and its <a href="https://www.sec.gov/Archives/edgar/data/1401914/000149315226052334/ex99-1.htm" target="_blank" rel="noopener">Exhibit 99.1</a>: Daré Bioscience Reports Third Quarter 2026 Financial Results and Highlights Commercial Execution and Pipeline Advancement (company description, Flora Sync LF5 launch and orders, DARE to PLAY prescribers and states, DARE to RECLAIM timing, Ovaprene interim results and timing, DARE-HPV study, grant funding)</li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1401914/000149315226045275/ex99-1.htm" target="_blank" rel="noopener">Daré Bioscience corporate presentation dated Oct 1, 2026</a>, filed as Exhibit 99.1 to Form 8-K on Oct 1, 2026: investment highlights, grant awards by funder, the Flora Sync LF5 clinical result (single-blind randomized controlled trial of 100 women, Frontiers in Microbiology, 2024), the regulatory status of DARE to PLAY, Ovaprene, the management team</li>
+  <li id="fn-3">Press release dated Dec 7, 2026, &ldquo;Daré Bioscience Announces Pharmacy Dispensing of DARE to PLAY&trade; Sildenafil Cream, Marking Significant Commercial Milestone and Beginning of Product Revenue Generation,&rdquo; as listed on the company's <a href="https://ir.darebioscience.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=dare-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">investor relations site</a></li>
+  <li id="fn-4">Press release dated Dec 3, 2026, &ldquo;Daré Bioscience Secures FDA IND Clearance for DARE-PTB1, Unlocking Clinical Development Opportunity Across Two Women's Reproductive Health Indications&rdquo; (GlobeNewswire), as listed on the company's <a href="https://ir.darebioscience.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=dare-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">investor relations site</a></li>
+  <li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/1401914/000140191426000055/0001401914-26-000055-index.htm" target="_blank" rel="noopener">Quarterly report on Form 10-Q</a> for the quarter ended Sep 30, 2026, filed Nov 16, 2026: cash and cash equivalents and their grant-fund composition, shares outstanding as of Nov 13, 2026, XACIATO and the Organon license</li>
+  <li id="fn-6">Daré Bioscience website, <a href="https://darebioscience.com/about/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=dare-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">about and leadership</a> and home page: leadership roles and photographs, Ms. Johnson's quotation, product photography</li>
+  <li id="fn-7"><a href="https://www.sec.gov/Archives/edgar/data/1401914/000140191426000059/0001401914-26-000059-index.htm" target="_blank" rel="noopener">Form 8-K filed Nov 25, 2026</a>: the Nasdaq staff's Nov 20, 2026 delisting determination on the stockholders' equity requirement and the company's intention to request a hearing</li>
+</ol>
+</div>
+<p class="fls">Daré Bioscience, Inc. (Nasdaq: DARE) files annual reports on Form 10-K, quarterly reports on Form 10-Q and current reports on Form 8-K; its risk factors are in those reports. Its Form 10-Q for the quarter ended Sep 30, 2026 states substantial doubt about its ability to continue as a going concern. On Nov 20, 2026, Nasdaq staff notified the company that its common stock is subject to delisting because stockholders' equity was below the required level; the company stated it intends to request a hearing, which would stay any suspension pending the panel's decision.<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup> DARE to PLAY Sildenafil Cream is a compounded drug and Flora Sync LF5 is a consumer health product; the FDA does not approve either. Ovaprene, DARE-HPV, DARE-PTB1 and the monthly estradiol and progesterone ring are investigational. Clinical results are as reported by the company. Financial figures are as filed. Numbered notes link each figure to its source document. The portfolio rings and the grant chart were drawn for this page from the company's disclosures.</p>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Daré Bioscience investor relations website. It is not affiliated with, endorsed by, or maintained by Daré Bioscience, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://ir.darebioscience.com/">ir.darebioscience.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital when and as needed and to continue as a going concern, which its Form 10-Q for the quarter ended September 30, 2026 says is subject to substantial doubt; whether its common stock remains listed on Nasdaq following the November 20, 2026 delisting determination on the stockholders' equity requirement, and its separate minimum bid price deficiency; restrictions on grant funds, which made up the majority of its cash at September 30, 2026; the commercial success of Flora Sync LF5 and DARE to PLAY Sildenafil Cream, and the regulatory framework for compounded drugs made by 503B outsourcing facilities and for consumer health products, which the FDA does not approve; the timing and results of the Ovaprene Phase 3, DARE-HPV Phase 2 and DARE-PTB1 Phase 1 studies; reliance on third parties for manufacturing, dispensing and commercialization; competition; dilution; and the company's ability to protect its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Daré Bioscience's quarterly report on Form 10-Q for the quarter ended September 30, 2026, its Form 8-K reports including the third quarter results release, the corporate presentation dated October 1, 2026, and press releases through December 7, 2026, the latest available when this page was built.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
